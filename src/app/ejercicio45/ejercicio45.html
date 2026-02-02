@@ -1,0 +1,43 @@
+<h2>Ejercicio 4.5 – Formulario de Registro</h2>
+
+<form [formGroup]="registroForm" (ngSubmit)="enviar()">
+
+  <!-- EMAIL -->
+  <label>
+    Email:
+    <input type="email" formControlName="email">
+  </label>
+
+  <div *ngIf="registroForm.get('email')?.touched && registroForm.get('email')?.invalid">
+    <small *ngIf="registroForm.get('email')?.errors?.['required']">
+      El email es obligatorio
+    </small>
+    <small *ngIf="registroForm.get('email')?.errors?.['email']">
+      El formato del email no es válido
+    </small>
+  </div>
+
+  <br>
+
+  <!-- PASSWORD -->
+  <label>
+    Password:
+    <input type="password" formControlName="password">
+  </label>
+
+  <div *ngIf="registroForm.get('password')?.touched && registroForm.get('password')?.invalid">
+    <small *ngIf="registroForm.get('password')?.errors?.['required']">
+      La contraseña es obligatoria
+    </small>
+    <small *ngIf="registroForm.get('password')?.errors?.['minlength']">
+      Mínimo 6 caracteres
+    </small>
+  </div>
+
+  <br><br>
+
+  <button type="submit" [disabled]="!registroForm.valid">
+    Registrarse
+  </button>
+
+</form>

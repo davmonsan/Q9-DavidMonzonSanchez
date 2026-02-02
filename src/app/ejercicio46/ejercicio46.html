@@ -1,0 +1,92 @@
+<div class="page">
+
+  <form
+    class="task-form"
+    [formGroup]="tareaForm"
+    (ngSubmit)="crearTarea()">
+
+    <h2>Crea una nueva tarea</h2>
+
+    <div class="row">
+      <label>Nombre tarea:</label>
+      <input type="text" formControlName="nombre">
+    </div>
+    <small *ngIf="tareaForm.get('nombre')?.touched && tareaForm.get('nombre')?.invalid">
+      El nombre es obligatorio
+    </small>
+
+    <div class="row">
+      <label>Fecha inicio:</label>
+      <input type="date" formControlName="fechaInicio">
+
+    </div>
+    <small *ngIf="tareaForm.get('fechaInicio')?.touched && tareaForm.get('fechaInicio')?.invalid">
+      La fecha de inicio es obligatoria
+    </small>
+
+    <div class="row">
+      <label>Fecha fin:</label>
+      <input type="date" formControlName="fechaFin">
+    </div>
+    <small *ngIf="tareaForm.get('fechaFin')?.touched && tareaForm.get('fechaFin')?.invalid">
+      La fecha de fin es obligatoria
+    </small>
+
+    <small
+      *ngIf="tareaForm.errors?.['fechasInvalidas'] && tareaForm.get('fechaFin')?.touched">
+      La fecha de inicio no puede ser posterior a la fecha de fin
+    </small>
+
+
+    <div class="row">
+      <label>Prioridad:</label>
+      <select formControlName="prioridad">
+        <option value="">Selecciona prioridad</option>
+        <option>Alta</option>
+        <option>Media</option>
+        <option>Baja</option>
+      </select>
+    </div>
+    <small *ngIf="tareaForm.get('prioridad')?.touched && tareaForm.get('prioridad')?.invalid">
+      La prioridad es obligatoria
+    </small>
+
+    <div class="row">
+      <label>Estado:</label>
+      <select formControlName="estado">
+        <option value="">Selecciona estado</option>
+        <option>Por hacer</option>
+        <option>En curso</option>
+        <option>Hecho</option>
+      </select>
+    </div>
+    <small *ngIf="tareaForm.get('estado')?.touched && tareaForm.get('estado')?.invalid">
+      El estado es obligatorio
+    </small>
+
+    <div class="row description">
+      <label>Descripción:</label>
+      <textarea formControlName="descripcion"></textarea>
+    </div>
+    <small *ngIf="tareaForm.get('descripcion')?.touched && tareaForm.get('descripcion')?.invalid">
+      La descripción es obligatoria
+    </small>
+
+    <div class="buttons">
+      <button
+        type="submit"
+        class="btn primary"
+        [disabled]="!tareaForm.valid">
+        Crear
+      </button>
+
+      <button
+        type="button"
+        class="btn secondary"
+        (click)="limpiar()">
+        Limpiar
+      </button>
+    </div>
+
+  </form>
+</div>

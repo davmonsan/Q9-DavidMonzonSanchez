@@ -1,0 +1,16 @@
+<h2>Ejercicio 4.7 – Comunicación entre componentes</h2>
+
+<ul>
+  <li
+    *ngFor="let libro of libros"
+    (click)="seleccionarLibro(libro)"
+    style="cursor: pointer;">
+    {{ libro.titulo }}
+  </li>
+</ul>
+
+<app-ejercicio47-hijo
+  *ngIf="libroSeleccionado"
+  [libro]="libroSeleccionado"
+  (cerrar)="cerrarModal()">
+</app-ejercicio47-hijo>
